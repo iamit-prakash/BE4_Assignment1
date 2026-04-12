@@ -9,9 +9,8 @@ export default function App(){
     <main>
       <AddMovieForm />
     <Books />
-    <BookByTitle title="Shoe Dog" />
-    <BookByAuthor author="Harper Lee" />
-    
+    <BookByTitle title="Shoe Dog"/>
+    <BookByAuthor author="Harper Lee"/>
     </main>
    )
 }
