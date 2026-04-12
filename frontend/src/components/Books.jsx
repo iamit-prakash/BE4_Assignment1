@@ -3,7 +3,7 @@ import useFetch from "../useFetch";
 
 const Movies = () => {
     const [successMessage, setSuccessMessage] = useState("")
-const {data, loading, error} = useFetch("http://localhost:3000/books")
+const {data, loading, error} = useFetch("be-4-assignment1-sage.vercel.app/books")
 
 //console.log(data)
 
