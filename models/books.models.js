@@ -25,9 +25,8 @@ const bookSchema = new mongoose.Schema({
     type: String
    },
    rating: {
-    type: String
+    type: Number
    },
-
    summary: {
     type: String
    },

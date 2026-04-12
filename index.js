@@ -1,5 +1,13 @@
 const express = require("express")
 const app = express()
+const cors = require("cors");
+
+const corsOptions = {
+  origin: "*",
+  credentials: true,
+  optionSuccessStatus: 200,
+};
+app.use(cors(corsOptions));
 
 const {intializeDatabase} = require("./db/db.connect")
 const Book = require("./models/books.models")
@@ -21,7 +29,7 @@ async function createBook(newBook){
 app.post("/books", async (req, res)=> {
  try {
    const savedBook = await  createBook(req.body)
-   res.status(201).json({message: "Book  added successfully.", hotel: savedBook})
+   res.status(201).json({message: "Book  added successfully.", book: savedBook})
  }  catch (error){
     res.status(500).json({error: "Failed to fetch Book."})
  }
@@ -40,7 +48,7 @@ async function readByAllbooks(){
 
 app.get("/books", async (req, res)=> {
     try {
-   const allBooks = await readByAllbooks(req.body)
+   const allBooks = await readByAllbooks()
    if(allBooks.length != 0){
     res.json(allBooks)
    } else {
@@ -67,7 +75,7 @@ app.get("/books/:titleName", async  (req, res)=> {
    if(bookByTitle){
     res.json(bookByTitle)
    } else {
-    res.status(500).json({error: "book not found."})
+    res.status(404).json({error: "book not found."})
    }
     } catch (error){
         res.status(500).json({error: "Failed to fetch Book"})
@@ -113,7 +121,7 @@ const genre = await readByGenre(req.params.genreName)
 if(genre.length != 0){
     res.json(genre)
 } else {
-    res.status(404).json({erro: "Genre not Found"})
+    res.status(404).json({error: "Genre not Found"})
 }
   } catch (error){
     res.status(500).json({error: "Failed to fetch book"})
@@ -169,7 +177,7 @@ if(bookUpdate){
 // Ques9:
 async function updateBook(bookId, dataToUpdate){
     try {
-  const updatedBook = await Book.findOneAndUpdate(bookId, dataToUpdate, {new: true})
+  const updatedBook = await Book.findByIdAndUpdate(bookId, dataToUpdate, {new: true})
   return updatedBook;
     } catch(error){
         throw error
@@ -178,7 +186,7 @@ async function updateBook(bookId, dataToUpdate){
 
 app.post("/books/:bookId", async(req, res)=> {
     try {
-  const updatedBook = updateBook(req.params.bookId, req.body)
+  const updatedBook = await  updateBook(req.params.bookId, req.body)
   if(updatedBook){
     res.status(201).json({message: "Book updated successfully", updatedBook: updatedBook})
   } else {
@@ -195,7 +203,7 @@ async function deleteBook(bookId){
 const deletedBook = await Book.findByIdAndDelete(bookId)
 return deletedBook
     } catch (error){
-        throw error
+        console.log(error)
     }
 }
 
@@ -204,9 +212,7 @@ app.delete("/books/:bookId", async (req, res)=> {
   const deletedBook = await deleteBook(req.params.bookId)
   if(deletedBook){
     res.status(200).json({message: "Book deleted successfully"})
-  } else {
-    res.status(404).json({error: "book not found" })
-  }
+  } 
  } catch (error){
     res.status(500).json({error: "Failed to deleted  book"})
     }
