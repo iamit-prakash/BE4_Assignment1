@@ -26,7 +26,7 @@ const AddBookForm = ()  => {
   const handleSubmit = async (event) => {
     event.preventDefault()
     try {
-    const response = await fetch("be-4-assignment1-sage.vercel.app/books", 
+    const response = await fetch("https://be-4-assignment1-sage.vercel.app/books", 
         {
             method: "POST",
             headers: {

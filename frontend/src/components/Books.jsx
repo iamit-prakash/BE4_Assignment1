@@ -3,13 +3,13 @@ import useFetch from "../useFetch";
 
 const Movies = () => {
     const [successMessage, setSuccessMessage] = useState("")
-const {data, loading, error} = useFetch("be-4-assignment1-sage.vercel.app/books")
+const {data, loading, error} = useFetch("https://be-4-assignment1-sage.vercel.app/books")
 
 //console.log(data)
 
 const handleDelete = async (bookId) => {
      try {
-    const response = await fetch(`http://localhost:3000/books/${bookId}`, {
+    const response = await fetch(`https://be-4-assignment1-sage.vercel.app/books${bookId}`, {
         method: "DELETE"
     });
 
